@@ -70,15 +70,7 @@ GET http://localhost:3000/health
 ```sh
 yarn build
 yarn start
-```
-
-## Chạy JSON Server
-
-Khởi động REST API giả lập sử dụng dữ liệu trong `db.json`:
-
-```sh
-yarn json-server
-```
+````
 
 Server chạy ở cổng 3001.
 
