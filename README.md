@@ -1,89 +1,86 @@
-# test_api
+# Detector Inspector
 
-Ứng dụng TypeScript gồm API Express và chương trình đọc cột **Mark** từ bảng
-Outdoor trên Wikipedia để tạo ảnh biểu đồ PNG.
+A TypeScript application with an Express API and a CLI that reads the **Mark**
+column from Wikipedia's Outdoor record table and generates a PNG chart.
 
-## Cài đặt
+## Installation
 
-Cần cài Node.js và Yarn. Tại thư mục dự án, chạy:
+Install Node.js and Yarn. From the project directory, run:
 
 ```sh
 yarn install
 yarn prepare
 ```
 
-`yarn prepare` đăng ký Git hook Husky để chạy lint, kiểm tra format và test
-trước khi commit.
+`yarn prepare` configures the Husky Git hook to run linting, formatting checks,
+and tests before each commit.
 
-### VS Code với Yarn Plug'n'Play
+### VS Code with Yarn Plug'n'Play
 
-Sau khi cài dependencies hoặc thêm package, tạo lại SDK cho editor:
+After installing dependencies or adding a package, regenerate the editor SDKs:
 
 ```sh
 yarn dlx @yarnpkg/sdks vscode
 ```
 
-Nếu VS Code vẫn báo không tìm thấy module, mở Command Palette và chạy
-**TypeScript: Select TypeScript Version** → **Use Workspace Version**, sau đó
-chạy **TypeScript: Restart TS Server**.
+If VS Code still reports missing modules, open the Command Palette and run
+**TypeScript: Select TypeScript Version** → **Use Workspace Version**, then run
+**TypeScript: Restart TS Server**.
 
-## Tạo biểu đồ từ Wikipedia
+## Generate a Wikipedia chart
 
-Chạy source TypeScript trực tiếp bằng `ts-node`:
+Run the TypeScript source directly with `ts-node`:
 
 ```sh
 yarn chart "https://en.wikipedia.org/wiki/Women%27s_high_jump_world_record_progression"
 ```
 
-Chương trình tải trang Wikipedia tiếng Anh, tìm bảng Outdoor trong mục
-**Record progression**, chỉ lấy giá trị cột **Mark** (mét), rồi lưu ảnh
-`mark-values.png` vào thư mục hiện tại. Các cột vận động viên, ngày và địa điểm
-không được đưa vào biểu đồ.
+The program fetches the English Wikipedia page, finds the Outdoor table in the
+**Record progression** section, extracts only the **Mark** values in metres,
+and saves a chart as `mark-values.png` in the current directory. The athlete,
+date, and venue columns are not included in the chart.
 
-Có thể chỉ định đường dẫn và tên file đầu ra bằng tham số thứ hai:
+You can specify a different output path as the second argument:
 
 ```sh
 yarn chart "https://en.wikipedia.org/wiki/Women%27s_high_jump_world_record_progression" "output/high-jump.png"
 ```
 
-Thư mục đầu ra sẽ được tạo nếu chưa tồn tại. Chương trình chỉ nhận URL dạng
-`https://en.wikipedia.org/wiki/...`; nếu không tìm thấy bảng/cột phù hợp hoặc
-không tải được trang, sẽ báo lỗi thay vì tạo ảnh rỗng.
+The output directory is created if it does not exist. Only URLs in the
+`https://en.wikipedia.org/wiki/...` format are supported. The program reports
+an error if it cannot fetch the page or find the expected table and column.
 
-## Chạy API Express
+## Run the Express API
 
-Khởi động server ở chế độ theo dõi thay đổi:
+Start the API in watch mode:
 
 ```sh
 yarn dev
 ```
 
-Mặc định API chạy ở cổng 3000. Có thể đặt biến môi trường `PORT` để đổi cổng.
-Endpoint kiểm tra trạng thái:
+The API listens on port 3000 by default. Set the `PORT` environment variable to
+use a different port. Check its status at:
 
 ```text
 GET http://localhost:3000/health
 ```
 
-Để chạy bản JavaScript đã build:
+To run the compiled JavaScript instead:
 
 ```sh
 yarn build
 yarn start
-````
-
-Server chạy ở cổng 3001.
-
-## Kiểm tra chất lượng
+```
+## Quality checks
 
 ```sh
-yarn test                 # Chạy Jest
-yarn test:coverage        # Chạy Jest và tạo báo cáo coverage
-yarn lint                 # Chạy ESLint
-yarn format               # Định dạng file bằng Prettier
-yarn format:check         # Kiểm tra format
-yarn build                # Kiểm tra TypeScript và build vào dist/
+yarn test                 # Run Jest
+yarn test:coverage        # Run Jest and generate a coverage report
+yarn lint                 # Run ESLint
+yarn format               # Format files with Prettier
+yarn format:check         # Check formatting
+yarn build                # Type-check and compile into dist/
 ```
 
-Scenario hành vi được ghi tại `features/mark-chart.feature`; test tương ứng
-nằm trong `tests/markChart.test.ts`.
+The behavior scenario is documented in `features/mark-chart.feature`; its
+automated tests are in `tests/markChart.test.ts`.
